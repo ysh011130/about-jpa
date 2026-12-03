@@ -1,0 +1,24 @@
+# About JPA
+
+JPA를 학습한 내용을 정리한 저장소입니다.
+
+## 학습 노트
+
+| 번호 | 주제 | 내용 |
+| --- | --- | --- |
+| 01 | [JPA 이전](docs/01-JPA-이전.md) | JDBC, JdbcTemplate, SQL을 직접 다룰 때의 문제 |
+| 02 | [ORM과 JPA](docs/02-ORM과-JPA.md) | ORM, JPA·Hibernate·Spring Data JPA의 관계 |
+| 03 | [엔티티](docs/03-엔티티.md) | `@Entity`, `@Id`, `@Column` 등 엔티티 매핑 |
+
+## 실습 코드
+
+- [`entity/Member.java`](src/main/java/io/github/ysh011130/aboutjpa/entity/Member.java): 회원 엔티티
+
+## 기술 스택
+
+| 영역 | 기술 |
+| --- | --- |
+| Language | Java 21 |
+| Framework | Spring Boot 4.2, Spring Data JPA (Hibernate) |
+| Database | H2 (in-memory) |
+| Etc | Lombok, Maven |
