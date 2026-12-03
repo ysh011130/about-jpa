@@ -1,0 +1,16 @@
+spring:
+    application:
+        name: AboutJPA
+
+    jpa:
+        open-in-view: false
+        hibernate:
+            ddl-auto: create
+        properties:
+            hibernate:
+                format_sql: true
+
+logging:
+    level:
+        org.hibernate.SQL: debug
+        org.hibernate.orm.jdbc.bind: trace
