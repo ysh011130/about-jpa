@@ -10,10 +10,12 @@ JPA를 학습한 내용을 정리한 저장소입니다.
 | 02 | [ORM과 JPA](docs/02-ORM과-JPA.md) | ORM, JPA·Hibernate·Spring Data JPA의 관계 |
 | 03 | [엔티티](docs/03-엔티티.md) | `@Entity`, `@Id`, `@Column` 등 엔티티 매핑 |
 | 04 | [기본 키 생성](docs/04-기본-키-생성.md) | 자연 키와 대리 키, `@GeneratedValue` 전략(IDENTITY, SEQUENCE, TABLE, AUTO), 시퀀스와 `allocationSize` |
+| 05 | [Repository](docs/05-Repository.md) | `JpaRepository`, 상속받은 메서드와 나가는 SQL, 쿼리 메서드 맛보기 |
 
 ## 실습 코드
 
 - [`entity/Member.java`](src/main/java/io/github/ysh011130/aboutjpa/entity/Member.java): 회원 엔티티
+- [`repository/MemberRepository.java`](src/main/java/io/github/ysh011130/aboutjpa/repository/MemberRepository.java): 회원 Repository
 
 ## 기술 스택
 
