@@ -16,14 +16,14 @@ public class Member {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 30)
-    private String discordId;
+    @Column(nullable = false, unique = true)
+    private String email;
 
     @Column(nullable = false, length = 50)
-    private String discordName;
+    private String name;
 
-    @Column(length = 30)
-    private String gameNickname;
+    @Column(length = 20)
+    private String phoneNumber;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -39,27 +39,27 @@ public class Member {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    public Member(String discordId, String discordName) {
-        this.discordId = discordId;
-        this.discordName = discordName;
+    public Member(String email, String name) {
+        this.email = email;
+        this.name = name;
         this.role = Role.USER;
         this.status = MemberStatus.ACTIVE;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void changeGameNickname(String gameNickname) {
-        this.gameNickname = gameNickname;
+    public void changeName(String name) {
+        this.name = name;
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void updateDiscordName(String discordName) {
-        this.discordName = discordName;
+    public void changePhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void promoteToSeller() {
-        this.role = Role.SELLER;
+    public void promoteToAdmin() {
+        this.role = Role.ADMIN;
         this.updatedAt = LocalDateTime.now();
     }
 

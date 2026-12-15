@@ -8,10 +8,10 @@
 01에서 JDBC로 회원을 저장하려면 이런 코드를 직접 써야 했다.
 
 ```java
-String sql = "insert into member (discord_id, discord_name) values (?, ?)";
+String sql = "insert into member (email, name) values (?, ?)";
 PreparedStatement ps = connection.prepareStatement(sql);
-ps.setString(1, member.getDiscordId());
-ps.setString(2, member.getDiscordName());
+ps.setString(1, member.getEmail());
+ps.setString(2, member.getName());
 ps.executeUpdate();
 ```
 
@@ -32,7 +32,7 @@ Repository는 **엔티티 하나에 하나씩** 만들고, 이름은 **`엔티�
 | --- | --- |
 | `Member` | `MemberRepository` |
 | `Product` | `ProductRepository` |
-| `TradeRequest` | `TradeRequestRepository` |
+| `Order` | `OrderRepository` |
 
 ### MemberRepository
 
@@ -72,7 +72,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 -- MySQL 기준
 
 -- save(member): id가 없는 새 회원
-insert into member (discord_id, discord_name, ...) values (?, ?, ...);
+insert into member (email, name, ...) values (?, ?, ...);
 
 -- findById(1L)
 select * from member where id = 1;
@@ -109,17 +109,17 @@ Member member = memberRepository.findById(1L)
 
 ```java
 Member member = memberRepository.findById(1L).orElseThrow();
-member.changeGameNickname("새닉네임");   // 이것만으로 update가 나간다 (06에서 설명)
+member.changeName("새이름");   // 이것만으로 update가 나간다 (06에서 설명)
 ```
 
 ## 이름 규칙으로 만드는 메서드
 
-상속받은 메서드로는 **id로만** 찾을 수 있다. `discordId`로 회원을 찾고 싶다면 메서드를 직접 선언한다.
+상속받은 메서드로는 **id로만** 찾을 수 있다. `email`로 회원을 찾고 싶다면 메서드를 직접 선언한다.
 
 ```java
 public interface MemberRepository extends JpaRepository<Member, Long> {
 
-    Optional<Member> findByDiscordId(String discordId);
+    Optional<Member> findByEmail(String email);
 }
 ```
 
@@ -129,11 +129,11 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 | --- | --- |
 | `find` | 조회한다 |
 | `By` | 조건은 이 뒤에 온다 |
-| `DiscordId` | `discordId` 필드가 같은 것 |
+| `Email` | `email` 필드가 같은 것 |
 
 ```sql
 -- MySQL 기준
-select * from member where discord_id = ?;
+select * from member where email = ?;
 ```
 
 이 규칙을 따르는 메서드를 **쿼리 메서드**라고 한다. 규칙 자세히는 09. 쿼리 메서드와 JPQL에서 다룬다.
